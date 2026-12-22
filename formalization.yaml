@@ -1,0 +1,249 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+
+project:
+  name: Sharp spectral gaps on a finite gauge plaquette
+  description: On a square with a finite gauge group, uniform averaging on each link reduces the
+    gauge-invariant Hamiltonian to a class-function problem. For nonnegative potentials with prescribed
+    zeros at the identity and at least one other element and a fixed upper bound on the total
+    potential, we prove that spreading the budget evenly outside the required zeros uniquely minimizes
+    the first spectral gap. An exact quadratic gives the minimum. For varying finite groups and
+    spacings we characterize when every converging positive-time spectral probe along every diverging
+    cutoff path obeys a specified exponential decay bound. We prove a common observation schedule
+    theorem and a counterexample for schedules fixed in advance. Two explicit families have positive
+    finite gaps but different physical limits. The model consists of a single square with total
+    refresh rate strictly positive.
+  authors:
+  - Cassandra Gustafson
+  responsible_maintainers:
+  - Cassandra Gustafson
+  license: Apache-2.0
+
+classification:
+  arxiv:
+  - math-ph
+  - math.SP
+  msc2020:
+  - 81T25
+  - 81T13
+  - 15A42
+  - 47A10
+
+sources:
+- title: A Rigorous Proof of the Mass Gap in Yang-Mills Theory via Numerical Diagonalization
+  authors:
+  - Willow Salix
+  type: other
+  location: Private June 2024 manuscript, §§3.3 and 8.3, equations 9 and 18, recovered in the
+    July 15 archive.
+  relationship: adapts
+  note: The byline and title follow the recovered draft. We retain its question about scale-dependent
+    spectral separation and change the Hamiltonian and proof. The draft’s four-dimensional conclusion
+    is unproved here.
+- title: Elastic Mathematics 07, Yang–Mills spectral certificates and conditional transfer
+  authors:
+  - Cassandra Gustafson
+  type: other
+  location: Private mathematical development in YangMillsAudit.lean, Spectral.lean and Continuum.lean,
+    ported in Antecedents.lean.
+  relationship: adapts
+  note: The earlier finite-sample estimates motivate the positive-time and varying-cutoff questions.
+    The root equation, optimization, two-way test, schedules and exact families are developed
+    in this project. See README §§1–7.
+- title: Hamiltonians and gauge-invariant Hilbert space for lattice Yang-Mills-like theories with
+    finite gauge group
+  authors:
+  - A. Mariani
+  - S. Pradhan
+  - E. Ercolessi
+  type: paper
+  location: arXiv:2301.12224, §2.2, equation (2.13)
+  relationship: background
+  note: Finite-group Hamiltonians and the gauge-invariant state space. Our operator uses uniform
+    refresh on a single square.
+  id: https://arxiv.org/abs/2301.12224
+- title: Note on basic features of large time behaviour of heat kernels
+  authors:
+  - Matthias Keller
+  - Daniel Lenz
+  - Hendrik Vogt
+  - Radosław Wojciechowski
+  type: paper
+  location: arXiv:1101.0373, Theorem 1.1
+  relationship: background
+  note: Spectral interpretation of long-time decay for a fixed operator. The samples in our theorem
+    vary with the cutoff.
+  id: https://arxiv.org/abs/1101.0373
+- title: Quantum Yang–Mills Theory
+  authors:
+  - Arthur Jaffe
+  - Edward Witten
+  type: paper
+  location: Clay Mathematics Institute, §4, Yang–Mills Existence and Mass Gap
+  relationship: background
+  note: Identifies the continuum problem and the limits of the present finite-model results.
+  id: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf
+
+related_formalizations:
+- id: sha256:97968a9f2bf84bf95fd31b27abcc9c4e2aa28246b176c7cb223434c79436e5bb
+  relationship: builds-on
+  note: YangMillsMock.lean, private historical audit dated 6 December 2026. Its initial ten claims
+    are included via the later port.
+- id: sha256:5f2bc740967c7ae28e3ba550dd7bfdfe8e2a4543b5db761fc813284782426f5e
+  relationship: adapts
+  note: Elastic_Mathematics_07_Lean.zip. Antecedents.lean ports 47 earlier declarations including
+    internal lemmas, adjusts tactics and visibility, and renames the older transfer namespace.
+    The selected proofs are self-contained in Solution.lean.
+
+status:
+  scope: Real invariant states of a finite gauge group on one square with uniform refresh. The
+    sharp minimum requires two zero classes including the identity. Probes use nonnegative weights,
+    actual positive excitations of one allowed potential per index and convergence at positive
+    integer times. The general observation results allow arbitrary nonnegative finite spectra.
+    Spacings need only be positive in the general test. No interacting multi-square model, continuum
+    gauge theory or historical priority is established.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: Plaquette.invariant_eigen_iff
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: Plaquette.gap_identity
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: Plaquette.plateau_minimum
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: Plaquette.gap_polynomial
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: YangMillsAudit.Transfer.decay_iff_escape
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: YangMillsAudit.Transfer.prescribed_schedule_obstruction
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: YangMillsAudit.Transfer.common_schedule
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: YangMillsAudit.Transfer.decay_iff_common_schedule
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: Plaquette.uniform_probe_criterion
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: Plaquette.Scaling.scaled_gaps
+    file: Solution.lean
+    sorry_count: 0
+  - declaration: Plaquette.Scaling.collapse
+    file: Solution.lean
+    sorry_count: 0
+
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI ChatGPT
+    framework: ChatGPT
+    tool_setup: Earlier natural-language research, draft mathematics and Lean audits. Full historical
+      model version details are unavailable.
+  - method: agent
+    models:
+    - OpenAI GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.37.1, Mathlib, Lake, Python, Comparator, con-ron and NanoDa. Mathematical
+      development, proof generation, verification and exposition.
+    prompting_notes: Recover the earlier Yang–Mills work, audit it, extend what can actually be
+      proved and prepare it for Palomar.
+  notes: Cassandra Gustafson directed the questions in natural language. AI systems generated
+    the mathematical arguments, formal statements, code, checks and exposition. The project credit
+    records human direction and maintenance.
+
+fidelity:
+  divergences: The 2024 manuscript does not establish a uniform second-level separation. This
+    project changes the model to one finite square, proves a sharp finite result, and assumes
+    positive-time convergence in the limiting measurement test. It does not justify the original
+    continuum claim. README §§1–6 state the present results and §7 identifies the differences.
+
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex (GPT-6)
+  notes: An additional agent reviewed the statement scope and worked example. Local development
+    checks covered the builds, all theorem axiom reports, printed definition comparison and unsandboxed
+    Comparator on separately generated exports. No independent human peer review or hosted Palomar
+    decision.
+
+alignment:
+  statements:
+  - source: README.md §1
+    lean: Plaquette.invariant_eigen_iff
+    module: Solution
+    status: proved
+    note: A real eigenvalue has a nonzero gauge-invariant state exactly when the reduced equation
+      has a nonzero class-function state.
+  - source: README.md §3
+    lean: Plaquette.gap_identity
+    module: Solution
+    status: proved
+    note: Compare two certified gaps using a weighted budget difference and an exact nonnegative
+      remainder.
+  - source: README.md §3
+    lean: Plaquette.plateau_minimum
+    module: Solution
+    status: proved
+    note: The reference potential uniquely minimizes the attained gap under the prescribed zeros
+      and total budget, including the all-zero case.
+  - source: README.md §3
+    lean: Plaquette.gap_polynomial
+    module: Solution
+    status: proved
+    note: The reference gap satisfies a quadratic in the total rate, height, number of elements
+      and number of zeros.
+  - source: README.md §4
+    lean: YangMillsAudit.Transfer.decay_iff_escape
+    module: Solution
+    status: proved
+    note: For positive-time limits of finite samples, decay is equivalent to vanishing spectral
+      weight below every strictly smaller rate threshold.
+  - source: README.md §6
+    lean: YangMillsAudit.Transfer.prescribed_schedule_obstruction
+    module: Solution
+    status: proved
+    note: For any prescribed diverging times and positive target rate, two positive modes violate
+      rescaled boundedness despite the correct fixed-time limits.
+  - source: README.md §6
+    lean: YangMillsAudit.Transfer.common_schedule
+    module: Solution
+    status: proved
+    note: A countable family admits a single nondecreasing diverging schedule below any diverging
+      cap with arbitrary positive tolerances.
+  - source: README.md §6
+    lean: YangMillsAudit.Transfer.decay_iff_common_schedule
+    module: Solution
+    status: proved
+    note: Given fixed positive-time convergence, limiting decay is equivalent to eventual boundedness
+      per probe at one common diverging schedule after rescaling.
+  - source: README.md §4
+    lean: Plaquette.uniform_probe_criterion
+    module: Solution
+    status: proved
+    note: For every smaller positive rate the quadratic test must hold eventually, exactly when
+      every converging compatible probe on every diverging path obeys limiting decay.
+  - source: README.md §5
+    lean: Plaquette.Scaling.scaled_gaps
+    module: Solution
+    status: proved
+    note: With spacing 1/j, changing the cyclic factor from order j squared to order j to the
+      fourth changes the physical gap from 1 to 1/j.
+  - source: README.md §5
+    lean: Plaquette.Scaling.collapse
+    module: Solution
+    status: proved
+    note: The second family has a positive gap at each index and physical gap tending to zero.
+
+acknowledgements: Lean, Mathlib, Lake, Comparator, con-ron, NanoDa and Palomar contributors.

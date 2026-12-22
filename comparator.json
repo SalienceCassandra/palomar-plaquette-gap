@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Plaquette.invariant_eigen_iff",
+    "Plaquette.gap_identity",
+    "Plaquette.plateau_minimum",
+    "Plaquette.gap_polynomial",
+    "YangMillsAudit.Transfer.decay_iff_escape",
+    "YangMillsAudit.Transfer.prescribed_schedule_obstruction",
+    "YangMillsAudit.Transfer.common_schedule",
+    "YangMillsAudit.Transfer.decay_iff_common_schedule",
+    "Plaquette.uniform_probe_criterion",
+    "Plaquette.Scaling.scaled_gaps",
+    "Plaquette.Scaling.collapse"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
